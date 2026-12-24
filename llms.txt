@@ -1,0 +1,16 @@
+# Quantum Erasure Crossover
+
+> One fixed d-level message goes through n physical qubits with flagged independent survival 1/2 + c/sqrt(n). For the score use squared Bell fidelity, including all masks. No feedback or shared entanglement is supplied.
+
+## Main claim
+
+[Overview](README.md) and [proof order](science/README.md). Take n to infinity first. As c decreases to zero from above, both optimal fidelity envelopes are (1+1/d)/2 + (d−1/d)c² + O_d(c⁴). For fixed nonpositive c both limits equal the baseline. The exact curve at fixed positive c remains open.
+
+## Questions and primary sources
+
+- What is bounded for every encoder? [Bell tests and Gaussian comparison](science/crossover.md). The fourth-order gap concerns the explicit upper and lower bounds.
+- When is the asymmetric cloner exactly attainable in the limit? [Two survivor counts](science/complementary-counts.md). The growing sublinear margin and uniform conditional masks matter.
+- How can a receiver use the size of the majority? [Coherent group extraction](science/routing.md). The label and all the binary control qubits face the same losses.
+- Why do several thresholds work on the same carriers? [Nested projections](science/rank.md). The proof is asymptotic with no practical block-length bound.
+- Which ingredients come from earlier work? [Comparisons](references/README.md) and [bibliography](references/references.bib).
+- How can the reader study or check the argument? [Guide](learning/README.md), [milestones](learning/milestones.md), [test instructions](verification/README.md) and [runnable checks](verification/verify.py).
