@@ -231,7 +231,7 @@ subsystem, suppressing fixed factors, the state is
      |x,z\rangle_H |b+x\rangle_{P}.
 ```
 
-Here $`P`$ denotes the original hidden qubits, wherever they landed.
+The subscript *P* denotes the original hidden qubits, wherever they landed.
 Apply Hadamards to the $`z`$ register on $`H`$, then XOR its new value
 into $`x`$. This gives
 
