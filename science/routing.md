@@ -198,51 +198,51 @@ The next operations on the two sides can be analyzed jointly. They are
 local, so tracing out one side gives the same other output whether or not
 the discarded side runs its operations.
 
-1. **Separate the open layers.** On each side, solve for the coefficients of
-   the first open layer modulo the next projected space, subtract those
-   columns, and continue through its open prefix. All later columns lie in
-   the space factored out at that step. Each solve is a linear inverse on
-   the image, extendible linearly to the whole space. Copy its value into
-   fresh local zeros by XOR and subtract reversibly, without reading the
-   value. The high side ends with all coefficients and zero residual.
-   The low side has its open prefix and the projected suffix. Both sides
-   undo the open-prefix Paulis on their respective group qubits using the
-   prefix common to both. Those coefficients now factor off as a fixed
-   shared superposition. Each qubit open on both sides is restored where
-   it landed.
+**1. Separate the open layers.** On each side, solve for the coefficients of
+the first open layer modulo the next projected space, subtract those
+columns, and continue through its open prefix. All later columns lie in
+the space factored out at that step. Each solve is a linear inverse on
+the image, extendible linearly to the whole space. Copy its value into
+fresh local zeros by XOR and subtract reversibly, without reading the
+value. The high side ends with all coefficients and zero residual.
+The low side has its open prefix and the projected suffix. Both sides
+undo the open-prefix Paulis on their respective group qubits using the
+prefix common to both. Those coefficients now factor off as a fixed
+shared superposition. Each qubit open on both sides is restored where
+it landed.
 
-2. **Remove dependence of the low bulk on hidden controls.** Write the low
-   residual as $`Jr'+Cv`$, where $`r'`$ and $`v`$ collect just the hidden
-   controls and filler. If the first hidden index is $`i`$, the hidden
-   filler spans $`\pi_L C_{i-1}`$. To see this, start at the final layer
-   with $`C_M=0`$ and lift one quotient at a time using the spanning tests.
-   In particular $`CD=J`$ has a binary solution. On $`H`$ perform
-   $`v\mapsto v+Dr'`$ reversibly. Reindexing the uniform sum by the new
-   filler $`v'`$ makes the low residual $`Cv'`$. The normalized sum of
-   $`|v'\rangle_H|Cv'\rangle_L`$ factors off, even if $`C`$ has a kernel.
-   The high side computed $`D`$ from the mask and code alone.
+**2. Remove dependence of the low bulk on hidden controls.** Write the low
+residual as $`Jr'+Cv`$, where $`r'`$ and $`v`$ collect just the hidden
+controls and filler. If the first hidden index is $`i`$, the hidden
+filler spans $`\pi_L C_{i-1}`$. To see this, start at the final layer
+with $`C_M=0`$ and lift one quotient at a time using the spanning tests.
+In particular $`CD=J`$ has a binary solution. On $`H`$ perform
+$`v\mapsto v+Dr'`$ reversibly. Reindexing the uniform sum by the new
+filler $`v'`$ makes the low residual $`Cv'`$. The normalized sum of
+$`|v'\rangle_H|Cv'\rangle_L`$ factors off, even if $`C`$ has a kernel.
+The high side computed $`D`$ from the mask and code alone.
 
-3. **Move the hidden subsystem to the high side.** Let $`q`$ be its total
-   number of qubits. For a computational basis input $`|b\rangle`$ on this
-   subsystem, suppressing fixed factors, the state is
+**3. Move the hidden subsystem to the high side.** Let $`q`$ be its total
+number of qubits. For a computational basis input $`|b\rangle`$ on this
+subsystem, suppressing fixed factors, the state is
 
-   ```math
-   2^{-q}\sum_{x,z}(-1)^{z\cdot b}
-        |x,z\rangle_H |b+x\rangle_{P}.
-   ```
+```math
+2^{-q}\sum_{x,z}(-1)^{z\cdot b}
+     |x,z\rangle_H |b+x\rangle_{P}.
+```
 
-   Here $`P`$ denotes the original hidden qubits, wherever they landed.
-   Apply Hadamards to the $`z`$ register on $`H`$, then XOR its new value
-   into $`x`$. This gives
+Here $`P`$ denotes the original hidden qubits, wherever they landed.
+Apply Hadamards to the $`z`$ register on $`H`$, then XOR its new value
+into $`x`$. This gives
 
-   ```math
-   |b\rangle_{H_z}\otimes
-     2^{-q/2}\sum_y |y\rangle_{H_x}|y\rangle_P .
-   ```
+```math
+|b\rangle_{H_z}\otimes
+  2^{-q/2}\sum_y |y\rangle_{H_x}|y\rangle_P .
+```
 
-   The second factor is independent of $`b`$. Linearity proves exact
-   recovery for arbitrary superpositions entangled with other layers,
-   vacuum, or an external reference. An empty suffix needs no operation.
+The second factor is independent of $`b`$. Linearity proves exact
+recovery for arbitrary superpositions entangled with other layers,
+vacuum, or an external reference. An empty suffix needs no operation.
 
 Consequently a layer $`i`$ is split according to the physical cut when
 $`|y(S_{\mathrm{bulk}})|\lt t_i`$. It is wholly assigned to the larger side

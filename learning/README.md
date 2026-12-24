@@ -12,10 +12,10 @@ Use John Watrous, [*The Theory of Quantum Information*](https://cs.uwaterloo.ca/
 
 | Read | Translate to this experiment | Apply |
 | --- | --- | --- |
-| `2.1.3, reductions and purifications | The reference is a separate register. Trace out the missing positions, keeping the mask as classical information. | [M01–M02](milestones.md) |
-| `2.2.2, representations of channels | An instrument can record a label. Its Kraus operators must sum to a trace-preserving operation when labels are ignored. A coherent dilation can instead keep a control in superposition. | [M03 and M11](milestones.md) |
-| `3.2.1, Proposition 3.13 | Square the book's fidelity with a pure target to get the probability of passing its projector test. Here the target is the normalized Bell vector. | [Scoring by Kraus traces](../science/routing.md#aligning-the-received-modes-and-scoring-the-channel) |
-| `4.1.2, Example 4.12 | The two-dimensional Weyl operators give bit and phase flips. Keeping both controls coherent lets the receiver reverse a transfer. | [Local extraction](../science/routing.md#exact-local-extraction-on-a-good-cut) |
+| §2.1.3, reductions and purifications | The reference is a separate register. Trace out the missing positions, keeping the mask as classical information. | [M01–M02](milestones.md) |
+| §2.2.2, representations of channels | An instrument can record a label. Its Kraus operators must sum to a trace-preserving operation when labels are ignored. A coherent dilation can instead keep a control in superposition. | [M03 and M11](milestones.md) |
+| §3.2.1, Proposition 3.13 | Square the book's fidelity with a pure target to get the probability of passing its projector test. Here the target is the normalized Bell vector. | [Scoring by Kraus traces](../science/routing.md#aligning-the-received-modes-and-scoring-the-channel) |
+| §4.1.2, Example 4.12 | The two-dimensional Weyl operators give bit and phase flips. Keeping both controls coherent lets the receiver reverse a transfer. | [Local extraction](../science/routing.md#exact-local-extraction-on-a-good-cut) |
 
 ## Why compare two receivers?
 
