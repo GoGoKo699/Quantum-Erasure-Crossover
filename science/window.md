@@ -181,7 +181,7 @@ the cube mean score $`Q`$ satisfies
 
 ```math
 \begin{aligned}
-\limsup Q&\le G\left(c_0\eta\sqrt{\frac{2D}{D^2-1}}\right),\\
+\limsup Q&\le G\left(c_0\eta\left(\frac{2D}{D^2-1}\right)^{1/2}\right),\\
 c_0&=\frac{4\ln 2}{\pi},\qquad G(y)=\frac1{1+\cosh y}.
 \end{aligned}
 ```
@@ -220,7 +220,7 @@ independent steps gives $`b=k`$ and $`D_w=(2+w)/(1+w)`$. Hence the
 limsup of the score for each auxiliary law is bounded by
 
 ```math
-U_w=G\left(c_0\sqrt{\frac{4D_w}{(1+w)(D_w^2-1)}}\right).
+U_w=G\left(c_0\left(\frac{4D_w}{(1+w)(D_w^2-1)}\right)^{1/2}\right).
 ```
 
 These bounds are about 0.323663 and 0.318248 respectively. Neither is
