@@ -68,3 +68,16 @@ Enumerate all 67 binary subspaces of dimension $`k=0,\ldots,4`$ in four coordina
 ```
 
 For all 25 dimension pairs the script checks this identity, $`\mathbb E(2^\delta-1)\le 1`$, and $`\mathbb E\delta^2\le 2`$. These finite calculations leave the simultaneous nested construction, limiting arguments and asymptotic error estimates to the proofs.
+
+## The growing-message bound
+
+Run [the interval certificate](window.py) separately with Python 3 and mpmath 1.3.0.
+
+```sh
+python3 -m pip install mpmath==1.3.0
+python3 verification/window.py
+```
+
+The [error analysis](../science/window.md#certifying-the-decimal) splits the integrand at one, proves that the positive part vanishes beyond four and bounds the interpolation error even across unknown sign changes. The script evaluates interval enclosures with 32 decimal digits and adds the deterministic error allowances. The endpoint of the certified upper interval must be below 0.410914. The observed enclosure is inside (0.4109136134, 0.4109136137).
+
+The two intermediate bounds, about 0.323663 and 0.318248, concern auxiliary laws. The final calculation uses both on the same profile. Its integral bounds the physical score and leaves the unrestricted optimum open.

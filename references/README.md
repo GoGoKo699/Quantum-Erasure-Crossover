@@ -37,3 +37,9 @@ The [binary projection proof](../science/rank.md) uses elementary subspace count
 ## Further reading
 
 [Watrous, *The Theory of Quantum Information*](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf), 2018 prepublication draft, provides the channel and fidelity conventions used in the [learning guide](../learning/README.md). The asymptotic erasure argument is developed here.
+
+## A square-root number of logical qubits
+
+[The growing-message experiment](../science/window.md) keeps the channel bias at the fluctuation scale and allows the Bell rank to grow. The one-code argument uses the standard stabilizer correction criterion, as developed in [Gottesman's thesis](https://arxiv.org/abs/quant-ph/9705052). A direct Pauli count gives a finite guarantee at this varying survival probability.
+
+[Quantum Erasure Converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/7ec79ebe56398c97db1b1e121c1df1d4540cda5c/science/window.md) proves the simultaneous comparison and the auxiliary bounds used here. Its [restricted converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/7ec79ebe56398c97db1b1e121c1df1d4540cda5c/science/restricted.md) identifies classes that cannot improve the benchmark. The [fixed-loss result](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/2bb261d5864c8c6a63234d9b6d5882a367d8f091/science/threshold.md) assumes a fixed gap from half loss. Here the conversion from several mask constraints to a physical Bell score uses reflected counts and a signed comparison of Gaussian densities.

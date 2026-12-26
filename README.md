@@ -30,6 +30,14 @@ Every transmitted register fits within the $`n`$ qubits. The construction proves
 
 A simpler case has just two possible survivor counts, equally far above and below half. When the margin grows but is sublinear, one switch attains the [exact asymptotic asymmetric cloning bound](science/complementary-counts.md). For a qubit with a 75% chance of receiving the larger share, the optimum is about **83.07%**.
 
+## What if the message also grows?
+
+Send $`k=\sqrt n`$ logical qubits with $`k`$ even and survival probability $`1/2+1/(4k)`$. The excitation construction would require more carriers than are available, even before protecting its label.
+
+Our [growing-message analysis](science/window.md) gives a one-encoder benchmark of **0.308538** to six decimals. Opposite survivor counts give an asymptotic ceiling of one half. With [Quantum Erasure Converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md), we reduce the ceiling to **strictly below 0.410914**. The companion proof compares many Bell tests on the same state. Here we weight those comparisons by survivor count and [certify the numerical bound](verification/README.md#the-growing-message-bound).
+
+The [benchmark is optimal for stabilizer encoders](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md). Whether arbitrary encoders can outperform it by a constant remains open.
+
 ## Reading and verification
 
 - [Scientific account](science/README.md) · [Main theorem and bounds](science/crossover.md) · [Decoder](science/routing.md) · [Binary rank proof](science/rank.md)
