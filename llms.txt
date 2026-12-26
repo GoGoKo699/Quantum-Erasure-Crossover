@@ -17,6 +17,6 @@
 
 ## A separate limit with a growing message
 
-[Square-root messages](science/window.md) treats a logical dimension that grows exponentially in the square root of the carrier count. Start with the single-code benchmark and the cost of the header and excitation groups. The [simultaneous comparison](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md) adds constraints beyond two-receiver cloning. The final Gaussian calculation combines them to obtain a ceiling below 0.410914 for arbitrary encoders. The [restricted converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md) settles the stabilizer case.
+[The growing-message theorem](science/window.md) considers a logical dimension that grows exponentially in the square root of the carrier count. Start with the single-code benchmark and the cost of the header and excitation groups. The [simultaneous comparison](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md) adds constraints beyond two-receiver cloning. The final Gaussian calculation combines them to obtain a ceiling below 0.410914 for arbitrary encoders. The [restricted converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md) settles the stabilizer case.
 
-Use survival 1/2 + 1/(4k) and n = k² for even k. All outcomes count. The optimal unrestricted limiting performance between the benchmark Φ(−1/2) and the strict ceiling 0.410914 remains open.
+Use survival 1/2 + 1/(4k) and n = k² for even k. All outcomes count. The benchmark is Φ(−1/2) and the upper limit is strictly below 0.410914. A constant advantage over the benchmark remains open.

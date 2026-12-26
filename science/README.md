@@ -20,7 +20,7 @@ The distinction between a **rank** and a **count** is essential. An independent 
 
 ## Notation and scope
 
-- The input dimension is fixed. All physical carriers are qubits. The number of survivors includes the header, excitation groups and bulk.
+- In the fixed-message theorem the input dimension is fixed. All physical carriers are qubits. The number of survivors includes the header, excitation groups and bulk.
 - The score is squared fidelity with a pure Bell target. Positivity of the bias favors the larger set. The weights on a pair of complementary masks are conditional probabilities.
 - The sender can choose a code for a known law. The decoder sees the positions and can solve binary systems determined by the mask. The complement enters the proof as a hypothetical decoder and never has to communicate.
 - The approximations are in probability or mean over the stated losses. A guarantee for uniform positions at each central count still allows bad masks of that size.
@@ -30,4 +30,4 @@ The distinction between a **rank** and a **count** is essential. An independent 
 
 ## A separate limit with a growing message
 
-[Square-root messages](window.md) treats a logical dimension that grows exponentially in the square root of the carrier count. Start with the single-code benchmark and the cost of the header and excitation groups. The [simultaneous comparison](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md) adds constraints beyond two-receiver cloning. The final Gaussian calculation combines them to obtain a ceiling below 0.410914 for arbitrary encoders. The [restricted converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md) settles the stabilizer case.
+[The growing-message theorem](window.md) considers a logical dimension that grows exponentially in the square root of the carrier count. Start with the single-code benchmark and the cost of the header and excitation groups. The [simultaneous comparison](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md) adds constraints beyond two-receiver cloning. The final Gaussian calculation combines them to obtain a ceiling below 0.410914 for arbitrary encoders. The [restricted converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md) settles the stabilizer case.
