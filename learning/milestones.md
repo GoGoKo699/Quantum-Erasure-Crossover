@@ -2,7 +2,7 @@
 
 # Thirty milestones in the erasure problem
 
-The first ten milestones develop the tools for a bound that applies to every encoder. The remaining twenty follow the construction. They take twice the space because two arguments must meet on the same erasure pattern. Binary ranks decide which information each side can extract. Quantum operations must preserve the phases of that information.
+The first ten milestones build a bound from complementary receivers and the statistics of a random mask. The next sixteen connect binary ranks to coherent recovery of a fixed message. The final four examine a growing message, where the cost of the label and excitation modes changes which encodings fit. This places both settings under the same requirement of one encoder for every loss pattern.
 
 The textbook references use John Watrous, [*The Theory of Quantum Information*][watrous] (2018, prepublication draft). Section numbers locate the definitions and tools. The linked project sections develop their application to erasures. Dependencies list earlier milestones used directly.
 
@@ -86,7 +86,7 @@ $`\lambda(t)=[1+\sqrt{d^{-2}+(1-d^{-2})t^2}]/2.`$
 
 **Target.** Obtain $`Z_n\Rightarrow Z\sim\mathcal N(2c,1)`$. Pass the bounded pair score to the limit $`U_d(c)=\mathbb E\lambda(\tanh(2cZ))`$. Use independent thinning to bound the score by $`F_0`$ for $`c\le0`$.
 
-**Role.** This completes the converse. At positive bias the problem is to turn a range of count imbalances into different shares of one quantum message.
+**Role.** This gives the fixed-dimension upper bound. At positive bias the problem is to turn a range of count imbalances into different shares of one quantum message.
 
 **Dependencies.** M06, M08, M09. [Gaussian bound and thinning](../science/crossover.md#the-gaussian-bounds) · [Count limit](../science/routing.md#passing-to-the-count-law)
 
@@ -172,79 +172,47 @@ $`\lambda(t)=[1+\sqrt{d^{-2}+(1-d^{-2})t^2}]/2.`$
 
 **Dependencies.** M18, M19. [Clipping, regression and tails](../science/rank.md#effect-of-one-cap-on-the-slope-and-error)
 
-### M21 · How can several slopes coexist in one nested family?
+### M21 · How can several slopes coexist at every large length?
 
-**Target.** For each interior slope, choose the first power of $`\Phi(L)`$ at or below it. At each cap repeat the entire current family enough times to control the finite-block error. Sum the geometric error bounds and verify that later repetitions preserve earlier slopes.
+**Target.** Choose the first power of Φ(L) at or below each requested interior slope. Repeat the nested family before each cap and sum the errors. Then repeat the finite block at larger lengths, putting leftover coordinates only in the full space.
 
-**Role.** The retained spaces have small residual variance simultaneously. Strict inclusion gives a positive gap in mean rank for each fixed block.
+**Role.** The slopes persist under repetition. Choosing the length cutoffs carefully keeps the leftover fraction small and every adjacent mean rank gap large compared with √N, leaving room for controls and filler.
 
-**Dependencies.** M20. [Selection of nested spaces](../science/rank.md#selecting-the-nested-spaces)
+**Dependencies.** M14, M20. [Selecting nested spaces](../science/rank.md#selecting-the-nested-spaces) · [All lengths](../science/rank.md#passing-to-every-large-length)
 
-### M22 · How does a construction at special lengths cover every large length?
+### M22 · How can one count set every threshold?
 
-**Target.** Repeat the chosen finite block and put leftover coordinates only in the full space. Choose cutoffs so that the leftover fraction vanishes and every adjacent mean rank gap divided by $`\sqrt N`$ diverges, even if the original block’s gap is tiny.
+**Target.** Couple all counts by prefixes of a random permutation. Use bounded rank changes to transfer fair-mask estimates to central prefixes and complements. For each adjacent pair of ranks, round the mean difference plus the slope difference times the desired standardized threshold times √N/2.
 
-**Role.** The cutoffs turn finite existence into a bound on the limit inferior. The large gaps leave enough columns for both controls and filler.
+**Role.** The rank difference is a quotient dimension. All quotients track one count even though any individual count may be rare. Ordering their thresholds separates the smaller side’s open and hidden layers.
 
-**Dependencies.** M14, M21. [Passage to all lengths](../science/rank.md#passing-to-every-large-length)
+**Dependencies.** M09, M17, M21. [Changing the law](../science/rank.md#changing-the-mask-law) · [Quotients and thresholds](../science/routing.md#one-set-of-matrices-for-all-counts)
 
-### M23 · Does a fair-mask estimate still hold after conditioning on the count?
+### M23 · Can the same matrices preserve every phase?
 
-**Target.** Couple all counts using prefixes of one random permutation. Draw an independent fair binomial count and use the bounded change per coordinate to control every central prefix and complement. Separately, transfer the estimate to nearby product laws using the likelihood ratio’s second moment.
+**Target.** Test independence just above each threshold and filler spanning just below. Use monotonicity and averaging to fix one set of matrices. Solve open layers in order and lift hidden filler spans in reverse order, absorbing the hidden controls in a single change of variables.
 
-**Role.** An individual count can have vanishing probability. The coupling gives simultaneous control along a random chain without assuming accuracy on every mask of that size.
+**Role.** A good permutation implies full injectivity. Factoring out the auxiliary state shows why the local decoder preserves a superposition across layers even when the other side does nothing.
 
-**Dependencies.** M09, M22. [Change of mask law](../science/rank.md#changing-the-mask-law)
+**Dependencies.** M13, M14, M22. [Simultaneous tests](../science/routing.md#one-set-of-matrices-for-all-counts) · [Local extraction](../science/routing.md#exact-local-extraction-on-a-good-cut) · [Coherence check](../verification/README.md#coherence-across-a-single-cut)
 
-### M24 · Where should the threshold of each layer be placed?
+### M24 · How can finitely many switches realize a smooth response?
 
-**Target.** For adjacent ranks $`R_{i-1},R_i`$ with slope difference $`s_i>0`$, identify their difference as a quotient dimension. For threshold $`z_i=-t_i`$ choose the number of columns by rounding the fair mean difference plus $`s_i z_i\sqrt N/2`$.
+**Target.** Sum the received excitation weights of whole, split and lost layers. Align each surviving color coherently with vacuum. Bound the header, sampling and rank errors away from jumps and then refine the positive jumps approximating 2u(z)−1 for z ≥ 0.
 
-**Role.** All layers now respond to the same standardized count. Ordering the thresholds makes the smaller side’s open layers a prefix and its hidden layers a suffix.
+**Role.** Reflect the profile on negative counts. At each fixed grid take the large-block limit first. This proves the smooth lower bound without uniform estimates for a growing number of layers.
 
-**Dependencies.** M17, M22, M23. [Quotients and thresholds](../science/routing.md#one-set-of-matrices-for-all-counts)
+**Dependencies.** M03, M11, M17, M23. [Score](../science/routing.md#aligning-the-received-modes-and-scoring-the-channel) · [Conditional estimates](../science/routing.md#passing-to-the-count-law) · [Refinement](../science/routing.md#refinement)
 
-### M25 · Can one fixed set of matrices serve every likely count?
-
-**Target.** Test column independence just above each threshold and filler spanning just below. Choose shrinking margins whose rank gaps still dominate the number of control columns. Use monotonicity along the permutation and its reversal, then average over matrices to fix one successful choice.
-
-**Role.** A good permutation certifies injectivity at the full set. The sender can implement one isometry before it knows the cut.
-
-**Dependencies.** M14, M23, M24. [Simultaneous tests](../science/routing.md#one-set-of-matrices-for-all-counts) · [Isometric implementation](../science/routing.md#the-bulk-state)
-
-### M26 · Do several switches preserve one another’s phases?
-
-**Target.** Solve open layers in order and undo their local Paulis. Lift the hidden filler spans from the last quotient backwards, then absorb all hidden controls in one change of variables. Factor out the auxiliary state and recover the hidden payload coherently.
-
-**Role.** Rank conditions now give a joint statement about the entire quantum state. The actual receiver can perform its part even when the other side does nothing.
-
-**Dependencies.** M13, M14, M24, M25. [Exact local extraction](../science/routing.md#exact-local-extraction-on-a-good-cut) · [Two-input check](../verification/README.md#coherence-across-a-single-cut)
-
-### M27 · How do good cuts produce the predicted fidelity profile?
-
-**Target.** Sum received excitation weights over whole, split and lost layers. Align each surviving color coherently with vacuum. Condition on a central count away from all jumps and bound the header, sampling and rank failure probabilities to obtain vanishing mean absolute score error.
-
-**Role.** The step profile has score $`[A+(d-1)B\sqrt{u(z)}]^2/d^2`$. The estimate accounts for every erasure pattern, including failed decodes.
-
-**Dependencies.** M03, M11, M12, M26. [Scoring](../science/routing.md#aligning-the-received-modes-and-scoring-the-channel) · [Conditional estimates](../science/routing.md#passing-to-the-count-law)
-
-### M28 · How do finitely many switches realize a smooth response?
-
-**Target.** Approximate the cumulative weight $`2u(z)-1`$ on $`z\ge0`$ by finitely many positive jumps. Use the reflected profile on negative counts. At each fixed grid take the large-block limit away from the jumps, then refine the grid.
-
-**Role.** This order of limits proves an achievable lower bound $`L_d(c)`$ for $`u(z)=[1+\tanh(2(d+1)cz)]/2`$ at $`c\ge0`$. It requires no uniform estimate for a growing number of layers.
-
-**Dependencies.** M10, M17, M27. [Refinement](../science/routing.md#refinement) · [Smooth profile](../science/crossover.md#the-gaussian-bounds)
-
-### M29 · Where does the smooth construction fall short?
+### M25 · Where does the smooth construction fall short?
 
 **Target.** For a branch to lie in the span of the two Bell ranges, derive $`A/B=\sqrt u+\sqrt{1-u}`$. Compare it with $`\sqrt2`$ at positive bias and expand the paired gap through fourth order.
 
 **Role.** For $`D_d=(d^2-1)/d`$, the interval width is $`U_d-L_d=\tfrac34D_d(d+1)^2 c^4+O_d(c^6)`$ near zero from the right. The gap measures what remains unresolved about optimality.
 
-**Dependencies.** M06, M07, M17, M28. [Strict comparison](../science/crossover.md#a-strict-comparison-at-positive-bias)
+**Dependencies.** M06, M07, M17, M24. [Strict comparison](../science/crossover.md#a-strict-comparison-at-positive-bias)
 
-### M30 · What has been determined about optimal transmission?
+### M26 · What is determined at fixed logical dimension?
 
 **Target.** Combine the paired expansion with $`\mathbb E Z^2=1+4c^2`$ and a bounded fourth moment near zero. First take the lower and upper limits over block length at fixed $`c`$. Then let $`c\downarrow0`$ to obtain
 
@@ -252,6 +220,41 @@ $`F_\pm(c,d)=F_0+D_d c^2+O_d(c^4).`$
 
 **Role.** Both envelopes equal $`F_0`$ for $`c\le0`$. For small positive bias, using the size of the majority recovers the full quadratic gain. The two-count law is exact in the limit. The proof leaves the independent-loss curve at fixed positive bias undetermined.
 
-**Dependencies.** M10, M12, M15, M16, M17, M28, M29. [Theorem and scope](../science/crossover.md#task-and-main-result) · [Coefficient proof](../science/crossover.md#why-the-coefficients-match) · [Independent numerical checks](../verification/README.md#two-receivers-and-the-small-bias-coefficient)
+**Dependencies.** M10, M12, M15, M16, M17, M24, M25. [Theorem and scope](../science/crossover.md#task-and-main-result) · [Coefficient proof](../science/crossover.md#why-the-coefficients-match) · [Independent numerical checks](../verification/README.md#two-receivers-and-the-small-bias-coefficient)
 
+### M27 · What fits when the message grows?
+
+**Target.** Set k = 2r, n = k² and d = 2ᵏ. At survival 1/2 + 1/(4k), compare the cost of d−1 colors plus a header with the available n qubits. For a random Clifford code, bound loss of a logical Pauli by counting Paulis supported on erased positions.
+
+**Role.** Average the failure bound over survivor counts and then fix one code without sending a code index. The threshold (n+k)/2 is half a limiting standard deviation above the mean, giving limiting success at least Φ(−1/2).
+
+**Dependencies.** M09, M11, M24, M26. [Resource count and random coding](../science/window.md) · [Worked count](README.md#when-the-message-grows)
+
+### M28 · Why does opposite-quantile pairing give only one half?
+
+**Target.** Take the survivor counts at a uniform quantile and its reflection. Use a prefix and suffix of one random ordering to minimize their overlap while preserving the two mask laws. Compare the two Bell effects on a common state when their supports overlap.
+
+**Role.** The typical overlap is about k/2 qubits, so the pair inequality gives an asymptotic ceiling of one half. Constant half scores obey the scalar inequalities. Overlapping decoders are alternative experiments.
+
+**Dependencies.** M05, M08, M09, M27. [Opposite counts](../science/window.md) · [Common survivors][overlap]
+
+### M29 · What do many masks constrain together?
+
+**Target.** Explain how a family of Bell test vectors on a binary cube constrains the mean score. Compare fair single sites, a mix of sites and pairs, and a single fixed survivor count. Random permutation makes each conditional layer uniform.
+
+**Role.** The same encoder must satisfy every auxiliary bound. The fair and mixed distributions have different count variances. Neither distribution supplies the target average directly.
+
+**Dependencies.** M02, M22, M28. [Cube inequalities][converse] · [Transfer to count profiles](../science/window.md)
+
+### M30 · How do the constraints improve the ceiling?
+
+**Target.** Reflect counts around (n+k)/2 with a small growing offset to make the overlap error vanish. Subtract weighted fair and mixed densities from the target density. On each reflected pair, use the positive upper-side weight to eliminate the upper score, then cap any remaining gain on the lower side.
+
+**Role.** The certified limiting upper envelope is below 0.410914. A constant gain over Φ(−1/2) is open for general encoders and impossible for stabilizer codes. Distinguish this interval from the small-bias expansion in M26, whose logical dimension stays fixed.
+
+**Dependencies.** M26–M29. [Reflected weighting and numerical bound](../science/window.md) · [Restricted sharpness][restricted] · [Verification](../verification/README.md)
+
+[converse]: https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md
+[overlap]: https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/layers.md
+[restricted]: https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md
 [watrous]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf

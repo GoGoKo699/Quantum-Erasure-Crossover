@@ -27,3 +27,7 @@ The distinction between a **rank** and a **count** is essential. An independent 
 - At a fixed approximation accuracy, the number of thresholds is finite. The binary construction takes a large-block limit before refining the profile. Finally the bias tends to zero. No polynomial convergence rate is assumed.
 
 [Finite tests and their limits](../verification/README.md) · [Background and attribution](../references/README.md)
+
+## A separate limit with a growing message
+
+[Square-root messages](window.md) treats a logical dimension that grows exponentially in the square root of the carrier count. Start with the single-code benchmark and the cost of the header and excitation groups. The [simultaneous comparison](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/window.md) adds constraints beyond two-receiver cloning. The final Gaussian calculation combines them to obtain a ceiling below 0.410914 for arbitrary encoders. The [restricted converse](https://github.com/GoGoKo699/Quantum-Erasure-Converse/blob/main/science/restricted.md) settles the stabilizer case.
